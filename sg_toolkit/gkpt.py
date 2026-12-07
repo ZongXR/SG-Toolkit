@@ -8,6 +8,7 @@ import time
 from typing import List
 import logging
 from selenium.webdriver import Chrome
+from selenium.webdriver.common.by import By
 from selenium.webdriver.chrome.options import Options
 from selenium.webdriver.remote.webelement import WebElement
 import pandas as pd
@@ -48,7 +49,7 @@ class FuckAnGui:
         :param xpath: xpath路径
         :return: 非隐藏元素
         """
-        result = self.driver.find_elements_by_xpath(xpath)
+        result = self.driver.find_elements(By.XPATH, xpath)
         return [x for x in result if x.is_displayed()]
 
     def __find_element_displayed__(self, xpath: str, index: int = -1) -> WebElement:
@@ -74,13 +75,13 @@ class FuckAnGui:
         """
         self.driver.get(self.url)
         wh_past = self.driver.window_handles
-        self.driver.find_element_by_xpath("//div[text()='安全知识考试']").click()
+        self.driver.find_element(By.XPATH, "//div[text()='安全知识考试']").click()
         time.sleep(1)
         try:
             self.driver.switch_to.window(set(self.driver.window_handles).difference(set(wh_past)).pop())
         except KeyError as e:
-            self.driver.find_element_by_xpath("//div[@class='login-form']/form/div[1]//input").send_keys(self.username)
-            self.driver.find_element_by_xpath("//div[@class='login-form']/form/div[2]//input").send_keys(self.password)
+            self.driver.find_element(By.XPATH, "//div[@class='login-form']/form/div[1]//input").send_keys(self.username)
+            self.driver.find_element(By.XPATH, "//div[@class='login-form']/form/div[2]//input").send_keys(self.password)
             logging.info("请手动登录系统以保存登录信息，然后请再次运行脚本")
             exit()
 
@@ -89,16 +90,16 @@ class FuckAnGui:
         进入考试界面\n
         :return:
         """
-        self.driver.find_element_by_css_selector("div#tyks.intoType.ini_tk").click()
-        self.driver.find_element_by_css_selector("div.examitem").click()
-        self.driver.find_element_by_css_selector("button.swal2-confirm.swal2-styled").click()
+        self.driver.find_element(By.CSS_SELECTOR, "div#tyks.intoType.ini_tk").click()
+        self.driver.find_element(By.CSS_SELECTOR, "div.examitem").click()
+        self.driver.find_element(By.CSS_SELECTOR, "button.swal2-confirm.swal2-styled").click()
 
     def __get_bg_title__(self):
         """
         获取题型\n
         :return: 题型
         """
-        return re.sub(r"\s+", "", self.driver.find_element_by_css_selector("div.bg_title").text)
+        return re.sub(r"\s+", "", self.driver.find_element(By.CSS_SELECTOR, "div.bg_title").text)
 
     def __get_question_title__(self):
         """
@@ -106,9 +107,9 @@ class FuckAnGui:
         :return: 题干
         """
         if self.__get_bg_title__() in ("单选题", "多选题"):
-            result = self.driver.find_element_by_css_selector("div.question_choose_title").text
+            result = self.driver.find_element(By.CSS_SELECTOR, "div.question_choose_title").text
         else:
-            result = self.driver.find_element_by_css_selector("div.question_judge_title").text
+            result = self.driver.find_element(By.CSS_SELECTOR, "div.question_judge_title").text
         result = re.sub(r"\s+", "", result).replace("(保命题)", "").replace("()", "").replace("（）", "")
         return result
 
@@ -117,14 +118,14 @@ class FuckAnGui:
         获取选项\n
         :return: 选项
         """
-        return self.driver.find_elements_by_css_selector("div.question_choose_options_item_txt")
+        return self.driver.find_elements(By.CSS_SELECTOR, "div.question_choose_options_item_txt")
 
     def __get_bg_size__(self):
         """
         获取第几题\n
         :return: 第几题
         """
-        return self.driver.find_element_by_css_selector("div.bg_size").text.strip()
+        return self.driver.find_element(By.CSS_SELECTOR, "div.bg_size").text.strip()
 
     def search_answer(self):
         """
@@ -157,19 +158,19 @@ class FuckAnGui:
             elif self.__get_bg_title__() == "判断题":
                 if len(answer) > 0:
                     if "正确" == answer[0]:
-                        self.driver.find_element_by_css_selector("img.question_judge_options_item.judge_true").click()
+                        self.driver.find_element(By.CSS_SELECTOR, "img.question_judge_options_item.judge_true").click()
                     elif "错误" == answer[0]:
-                        self.driver.find_element_by_css_selector("img.question_judge_options_item.judge_false").click()
+                        self.driver.find_element(By.CSS_SELECTOR, "img.question_judge_options_item.judge_false").click()
                     else:
                         raise ValueError(f"判断题选项只能是 A-正确|B-错误 : {self.__get_question_title__()}")
             else:
                 raise ValueError(f"不支持的题型: {self.__get_bg_title__()}")
-            self.driver.find_element_by_css_selector("div.bg_btn.bg_next").click()
+            self.driver.find_element(By.CSS_SELECTOR, "div.bg_btn.bg_next").click()
             time.sleep(2)
-        self.driver.find_element_by_css_selector("img.submit-paper-btn").click()
-        self.driver.find_element_by_css_selector("button.swal2-confirm.swal2-styled").click()
+        self.driver.find_element(By.CSS_SELECTOR, "img.submit-paper-btn").click()
+        self.driver.find_element(By.CSS_SELECTOR, "button.swal2-confirm.swal2-styled").click()
         time.sleep(2)
-        return self.driver.find_element_by_tag_name("body").text
+        return self.driver.find_element(By.TAG_NAME, "body").text
 
     def run(self):
         """

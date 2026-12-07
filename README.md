@@ -6,6 +6,12 @@
 <li><code>pip install SG-Toolkit</code></li>
 <li>把与浏览器同版本的<code>chromedriver.exe</code>放置在启动脚本同级目录下</li>
 </ol>
+<h3>安全活动记录</h3>
+<pre>
+from sg_toolkit.ssmp import DownloadSecurityDayPlan, FuckSecurityDayActivity
+DownloadSecurityDayPlan("用户名", "密码", "单位", "http://localhost").run()
+FuckSecurityDayActivity("用户名", "密码", "单位", "http://localhost").run("活动主题", "主持人", "上级参加人员", "班组参加人员", "学习内容", ["文件1", "文件2"])
+</pre>
 <h3>网上学堂刷课</h3>
 <pre>
 from sg_toolkit.gwxt import FuckGWXT
@@ -119,5 +125,8 @@ browser.run()
 </tr>
 <tr>
 <td>0.4.0</td><td>新增外网安全答题脚本, 修复一些BUG</td><td>2026年11月19日</td>
+</tr>
+<tr>
+<td>0.5.0</td><td>新增安全学习活动记录功能; 修复若干BUG以兼容selenium4.0+</td><td>2026年12月7日</td>
 </tr>
 </table>

@@ -84,13 +84,13 @@ class FuckGWXT:
         :param tr: 一行对应的tr元素
         :return: 是否进行了学习
         """
-        tds = tr.find_elements_by_tag_name("td")
-        if "100%" == str(tr.find_element_by_css_selector("div.jdt_bg_num").text).strip():
+        tds = tr.find_elements(By.TAG_NAME, "td")
+        if "100%" == str(tr.find_element(By.CSS_SELECTOR, "div.jdt_bg_num").text).strip():
             return False           # 已经学习进度到了100%，无需学习
         else:
             window_handle_past = self.driver.current_window_handle
             wh_past = self.driver.window_handles
-            tr.find_element_by_css_selector("a[href^='javascript:_enterCourse']").click()
+            tr.find_element(By.CSS_SELECTOR, "a[href^='javascript:_enterCourse']").click()
             time.sleep(3)
             try:
                 self.driver.switch_to.window(set(self.driver.window_handles).difference(set(wh_past)).pop())
@@ -115,7 +115,7 @@ class FuckGWXT:
         点击报道\n
         :return: True 未报到->已报道; False 已报道
         """
-        btn_bm = self.driver.find_element_by_css_selector("#ckmore").find_element_by_css_selector("div.btnbm").find_element_by_tag_name("a")
+        btn_bm = self.driver.find_element(By.CSS_SELECTOR, "#ckmore").find_element(By.CSS_SELECTOR, "div.btnbm").find_element(By.TAG_NAME, "a")
         if "报到" == btn_bm.text:
             btn_bm.click()
             time.sleep(3)
@@ -133,8 +133,8 @@ class FuckGWXT:
         """
         self.driver.get(f"http://{urlparse(self.url).hostname}/www/command/CollegeControl?flag=collegeTC&tcID={self.lesson_id}&tab=collTcLesson&type=&worktypeid=&pageNo1=1&pageSize1=999&comewho=null")
         self.baodao()
-        table = self.driver.find_element_by_css_selector("table.tabbleys")
-        rows = table.find_element_by_tag_name("tbody").find_elements_by_tag_name("tr")
+        table = self.driver.find_element(By.CSS_SELECTOR, "table.tabbleys")
+        rows = table.find_element(By.TAG_NAME, "tbody").find_elements(By.TAG_NAME, "tr")
         result = 0
         for row in tqdm(rows):
             result = result + self.process_row(row)
