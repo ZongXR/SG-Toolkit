@@ -84,6 +84,12 @@ browser.run()
 </ol>
 <h4>注意事项</h4>
 <p>第一次运行程序必定失败，在弹出的窗口输入用户名、密码、验证码，点击登录，浏览器将自动保存登录信息。下次运行即可自动答题。</p>
+<h3>内网消息推送</h3>
+<pre>
+# 该功能不需要chromedriver
+from sg_toolkit.sdk.scpt import MessagePush
+MessagePush("http://localhost:15566/scpt/setMessage", "密钥").push("接收人", "消息内容")
+</pre>
 <h2>环境要求</h2>
 <ul>
 <li>Chrome浏览器</li>
@@ -131,5 +137,8 @@ browser.run()
 </tr>
 <tr>
 <td>0.5.1</td><td>修复网上学堂PPT课程学完后崩溃的BUG</td><td>2026年12月18日</td>
+</tr>
+<tr>
+<td>0.6.0</td><td>新增内网消息推送工具</td><td>2026年12月18日</td>
 </tr>
 </table>

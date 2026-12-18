@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-安全考试自动答题
+内网安全考试自动答题
 """
 import re
 import os

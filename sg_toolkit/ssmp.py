@@ -1,4 +1,5 @@
 # -*- coding: utf-8 -*-
+"""安全学习记录自动上传"""
 import os
 import time
 from datetime import datetime
