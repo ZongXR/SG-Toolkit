@@ -9,6 +9,7 @@ from selenium.webdriver import Chrome
 from selenium.webdriver.remote.webelement import WebElement
 from selenium.webdriver.common.by import By
 from selenium.webdriver.common.action_chains import ActionChains
+from selenium.common.exceptions import StaleElementReferenceException
 from tqdm import tqdm
 
 
@@ -136,8 +137,13 @@ class FuckGWXT:
         table = self.driver.find_element(By.CSS_SELECTOR, "table.tabbleys")
         rows = table.find_element(By.TAG_NAME, "tbody").find_elements(By.TAG_NAME, "tr")
         result = 0
-        for row in tqdm(rows):
-            result = result + self.process_row(row)
+        for i, row in enumerate(tqdm(rows)):
+            try:
+                result = result + self.process_row(row)
+            except StaleElementReferenceException as e:
+                rows = self.driver.find_element(By.CSS_SELECTOR, "table.tabbleys").find_element(By.TAG_NAME, "tbody").find_elements(By.TAG_NAME, "tr")
+                row = rows[i]
+                result = result + self.process_row(row)
         return result
 
     def refresh(self):

@@ -129,4 +129,7 @@ browser.run()
 <tr>
 <td>0.5.0</td><td>新增安全学习活动记录功能; 修复若干BUG以兼容selenium4.0+</td><td>2026年12月7日</td>
 </tr>
+<tr>
+<td>0.5.1</td><td>修复网上学堂PPT课程学完后崩溃的BUG</td><td>2026年12月18日</td>
+</tr>
 </table>
