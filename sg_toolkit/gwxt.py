@@ -4,6 +4,7 @@
 """
 import re
 import time
+import logging
 from urllib.parse import urlparse
 from selenium.webdriver import Chrome
 from selenium.webdriver.remote.webelement import WebElement
@@ -91,24 +92,26 @@ class FuckGWXT:
         else:
             window_handle_past = self.driver.current_window_handle
             wh_past = self.driver.window_handles
-            tr.find_element(By.CSS_SELECTOR, "a[href^='javascript:_enterCourse']").click()
-            time.sleep(3)
-            try:
-                self.driver.switch_to.window(set(self.driver.window_handles).difference(set(wh_past)).pop())
-                self.driver.execute_script("document.querySelector('video').muted = true;")
-                self.driver.execute_script("document.querySelector('video').play();")
+            course_links = tr.find_elements(By.CSS_SELECTOR, "a[href^='javascript:_enterCourse']")
+            if course_links:
+                course_links[0].click()
                 time.sleep(3)
                 try:
-                    self.driver.execute_script("document.querySelector('video').currentTime = document.querySelector('video').duration;")
-                    self.driver.execute_script("document.querySelector('video').dispatchEvent(new Event('ended'));")
-                except:
-                    pass
-                time.sleep(3)
-                self.driver.close()
-                self.driver.switch_to.window(window_handle_past)
-            except KeyError as e:
-                self.driver.back()
-                time.sleep(3)
+                    self.driver.switch_to.window(set(self.driver.window_handles).difference(set(wh_past)).pop())
+                    self.driver.execute_script("document.querySelector('video').muted = true;")
+                    self.driver.execute_script("document.querySelector('video').play();")
+                    time.sleep(3)
+                    try:
+                        self.driver.execute_script("document.querySelector('video').currentTime = document.querySelector('video').duration;")
+                        self.driver.execute_script("document.querySelector('video').dispatchEvent(new Event('ended'));")
+                    except:
+                        pass
+                    time.sleep(3)
+                    self.driver.close()
+                    self.driver.switch_to.window(window_handle_past)
+                except KeyError as e:
+                    self.driver.back()
+                    time.sleep(3)
             return True
 
     def baodao(self):
@@ -144,6 +147,8 @@ class FuckGWXT:
                 rows = self.driver.find_element(By.CSS_SELECTOR, "table.tabbleys").find_element(By.TAG_NAME, "tbody").find_elements(By.TAG_NAME, "tr")
                 row = rows[i]
                 result = result + self.process_row(row)
+            except Exception as e:
+                logging.exception(e)
         return result
 
     def refresh(self):
