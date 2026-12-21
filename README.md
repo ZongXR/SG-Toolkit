@@ -144,4 +144,7 @@ MessagePush("http://localhost:15566/scpt/setMessage", "密钥").push("接收人"
 <tr>
 <td>0.6.1</td><td>修复网上学堂需要在APP端学习的BUG</td><td>2026年12月21日</td>
 </tr>
+<tr>
+<td>0.6.2</td><td>网上学堂刷课新增检查是否全部完成功能</td><td>2026年12月21日</td>
+</tr>
 </table>

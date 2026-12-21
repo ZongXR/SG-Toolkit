@@ -167,3 +167,16 @@ class FuckGWXT:
         result = self.learn()
         self.refresh()
         return result
+
+    def check_complete(self):
+        """
+        检查是否全部完成\n
+        :return: True or False
+        """
+        process_txts = self.driver.find_elements(By.CSS_SELECTOR, "div.process_txt")
+        for process_txt in process_txts:
+            spans = process_txt.find_elements(By.TAG_NAME, "span")
+            if len(spans) < 2 or spans[0].text != spans[1].text:
+                return False
+        return True
+
