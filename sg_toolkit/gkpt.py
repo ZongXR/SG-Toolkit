@@ -15,6 +15,9 @@ import pandas as pd
 from tqdm import tqdm
 
 
+logging.basicConfig(format='[%(asctime)s] [%(levelname)s] : %(message)s', level=logging.DEBUG)
+
+
 class FuckAnGui:
     def __init__(self, username: str, password: str, url: str, answers_path: str, question_num: int = 100):
         """

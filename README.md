@@ -84,11 +84,17 @@ browser.run()
 </ol>
 <h4>注意事项</h4>
 <p>第一次运行程序必定失败，在弹出的窗口输入用户名、密码、验证码，点击登录，浏览器将自动保存登录信息。下次运行即可自动答题。</p>
-<h3>内网消息推送</h3>
+<h3>SDK部分</h3>
+<i>这部分不需要chromedriver</i>
+<h4>内网消息推送</h4>
 <pre>
-# 该功能不需要chromedriver
 from sg_toolkit.sdk.scpt import MessagePush
 MessagePush("http://localhost:15566/scpt/setMessage", "密钥").push("接收人", "消息内容")
+</pre>
+<h4>调用人工智能平台API</h4>
+<pre>
+from sg_toolkit.sdk.bailian import CallAPI
+CallAPI("http://localhost:19000", "APP_KEY", "AGENT_ID", "AGENT_VERSION").run_session("提示词")
 </pre>
 <h2>环境要求</h2>
 <ul>
@@ -146,5 +152,8 @@ MessagePush("http://localhost:15566/scpt/setMessage", "密钥").push("接收人"
 </tr>
 <tr>
 <td>0.6.2</td><td>网上学堂刷课新增检查是否全部完成功能</td><td>2026年12月21日</td>
+</tr>
+<tr>
+<td>0.7.0</td><td>新增人工智能平台调用API功能; fix some bugs</td><td>2026年12月22日</td>
 </tr>
 </table>

@@ -3,7 +3,6 @@
 外网安全考试自动答题
 """
 import re
-import os
 import time
 from typing import List
 import logging
@@ -12,6 +11,9 @@ from selenium.webdriver.common.by import By
 from selenium.webdriver.remote.webelement import WebElement
 import pandas as pd
 from tqdm import tqdm
+
+
+logging.basicConfig(format='[%(asctime)s] [%(levelname)s] : %(message)s', level=logging.DEBUG)
 
 
 class FuckAnGui:

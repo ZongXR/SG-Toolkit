@@ -14,6 +14,9 @@ from selenium.common.exceptions import StaleElementReferenceException
 from tqdm import tqdm
 
 
+logging.basicConfig(format='[%(asctime)s] [%(levelname)s] : %(message)s', level=logging.DEBUG)
+
+
 class FuckGWXT:
     def __init__(self, username: str, password: str, company: str, url: str):
         """
@@ -168,7 +171,7 @@ class FuckGWXT:
         self.refresh()
         return result
 
-    def check_complete(self):
+    def is_complete(self):
         """
         检查是否全部完成\n
         :return: True or False
@@ -179,4 +182,3 @@ class FuckGWXT:
             if len(spans) < 2 or spans[0].text != spans[1].text:
                 return False
         return True
-
