@@ -15,6 +15,8 @@ class CallAPI:
         :param agent_id: 智能体ID
         :param agent_version: 智能体版本
         """
+        if not url.startswith(('http://', 'https://')):
+            url = 'http://' + url
         url = urlparse(url)
         self.url = f"{url.scheme}://{url.netloc}"
         self.app_key = app_key

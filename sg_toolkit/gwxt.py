@@ -138,7 +138,7 @@ class FuckGWXT:
         学习课程\n
         :return: 学习了几个课
         """
-        self.driver.get(f"http://{urlparse(self.url).hostname}/www/command/CollegeControl?flag=collegeTC&tcID={self.lesson_id}&tab=collTcLesson&type=&worktypeid=&pageNo1=1&pageSize1=999&comewho=null")
+        self.driver.get(f"{urlparse(self.url).scheme}://{urlparse(self.url).netloc}/www/command/CollegeControl?flag=collegeTC&tcID={self.lesson_id}&tab=collTcLesson&type=&worktypeid=&pageNo1=1&pageSize1=999&comewho=null")
         self.baodao()
         table = self.driver.find_element(By.CSS_SELECTOR, "table.tabbleys")
         rows = table.find_element(By.TAG_NAME, "tbody").find_elements(By.TAG_NAME, "tr")

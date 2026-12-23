@@ -5,6 +5,7 @@
 import re
 import time
 from typing import List
+from urllib.parse import urlparse
 import logging
 from selenium.webdriver import Chrome
 from selenium.webdriver.common.by import By
@@ -28,7 +29,10 @@ class FuckAnGui:
         """
         self.username = username
         self.password = password
-        self.url = url
+        if not url.startswith(('http://', 'https://')):
+            url = 'http://' + url
+        url = urlparse(url)
+        self.url = f"{url.scheme}://{url.netloc}/COMEXAMPLATFORM/login/tologin.do"
         self.driver = Chrome()
         self.driver.implicitly_wait(30)
         self.vars = {}

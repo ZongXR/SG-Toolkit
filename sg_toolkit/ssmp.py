@@ -4,6 +4,7 @@ import os
 import time
 from datetime import datetime
 import base64
+from urllib.parse import urlparse
 import mimetypes
 from selenium.webdriver import Chrome
 from selenium.webdriver.chrome.options import Options
@@ -23,7 +24,10 @@ class DownloadSecurityDayPlan:
         self.username = username
         self.password = password
         self.company = company
-        self.url = url
+        if not url.startswith(('http://', 'https://')):
+            url = 'http://' + url
+        url = urlparse(url)
+        self.url = f"{url.scheme}://{url.netloc}"
         options = Options()
         self.prefs = {
             "download.default_directory": os.path.abspath(os.getcwd()),

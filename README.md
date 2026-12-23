@@ -156,4 +156,7 @@ CallAPI("http://localhost:19000", "APP_KEY", "AGENT_ID", "AGENT_VERSION").run_se
 <tr>
 <td>0.7.0</td><td>新增人工智能平台调用API功能; fix some bugs</td><td>2026年12月22日</td>
 </tr>
+<tr>
+<td>0.7.1</td><td>对URL进行预处理，增强稳定性</td><td>2026年12月23日</td>
+</tr>
 </table>

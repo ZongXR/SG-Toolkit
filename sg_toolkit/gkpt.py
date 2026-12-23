@@ -6,6 +6,7 @@ import re
 import os
 import time
 from typing import List
+from urllib.parse import urlparse
 import logging
 from selenium.webdriver import Chrome
 from selenium.webdriver.common.by import By
@@ -30,7 +31,10 @@ class FuckAnGui:
         """
         self.username = username
         self.password = password
-        self.url = url
+        if not url.startswith(('http://', 'https://')):
+            url = 'http://' + url
+        url = urlparse(url)
+        self.url = f"{url.scheme}://{url.netloc}/comlogin/routeLogin.html"
         cache_path = os.path.join(os.path.abspath(os.getcwd()), self.username)
         os.makedirs(cache_path, exist_ok=True)
         options = Options()

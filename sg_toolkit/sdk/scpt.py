@@ -1,19 +1,23 @@
 # -*- coding: utf-8 -*-
 """消息推送"""
 from datetime import datetime
+from urllib.parse import urlparse
 import requests
 from sg_toolkit.sdk.encrypt import DESUtil
 
 
 class MessagePush:
-    def __init__(self, url: str, password: str):
+    def __init__(self, url: str, key: str):
         """
         构造函数\n
         :param url: 服务器地址
-        :param password: 密钥
+        :param key: 密钥
         """
-        self.url = url
-        self.password = password
+        if not url.startswith(('http://', 'https://')):
+            url = 'http://' + url
+        url = urlparse(url)
+        self.url = f"{url.scheme}://{url.netloc}/scpt/setMessage"
+        self.key = key
 
     def push(self, receiver: str, content: str) -> dict:
         """
@@ -27,7 +31,7 @@ class MessagePush:
             params={
                 "user": receiver,
                 "content": content,
-                "dataTime": DESUtil.encrypt(self.password, datetime.now().strftime("%Y-%m-%d %H:%M:%S"))
+                "dataTime": DESUtil.encrypt(self.key, datetime.now().strftime("%Y-%m-%d %H:%M:%S"))
             }
         )
         return response.json()
