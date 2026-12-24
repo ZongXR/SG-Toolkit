@@ -159,4 +159,7 @@ CallAPI("http://localhost:19000", "APP_KEY", "AGENT_ID", "AGENT_VERSION").run_se
 <tr>
 <td>0.7.1</td><td>对URL进行预处理，增强稳定性</td><td>2026年12月23日</td>
 </tr>
+<tr>
+<td>0.7.2</td><td>ssmp增加下载文件等待时间; gwxt新增获取网课名称方法</td><td>2026年12月24日</td>
+</tr>
 </table>

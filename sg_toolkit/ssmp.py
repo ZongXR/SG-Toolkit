@@ -117,7 +117,7 @@ class DownloadSecurityDayPlan:
                     }
                 }
             """, filename)
-            time.sleep(13)
+            time.sleep(45)
             return os.path.join(self.prefs["download.default_directory"], [x for x in os.listdir(self.prefs["download.default_directory"]) if x not in files][0])
         else:
             self.driver.execute_script(js_script + """
@@ -125,7 +125,7 @@ class DownloadSecurityDayPlan:
                 return (async () => {
                     for (var i = 0; i < spans.length; i++) {
                         spans[i].click();
-                        await sleep(13000);
+                        await sleep(45000);
                     }                    
                 })();
             """)

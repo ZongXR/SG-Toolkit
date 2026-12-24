@@ -182,3 +182,11 @@ class FuckGWXT:
             if len(spans) < 2 or spans[0].text != spans[1].text:
                 return False
         return True
+
+    def get_title(self):
+        """
+        获取网课名称\n
+        :return: 网课名称
+        """
+        result = self.driver.find_element(By.TAG_NAME, "h3").text
+        return result if result else ""
